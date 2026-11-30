@@ -326,7 +326,7 @@
                                         @endif
                                         <form action="{{ route('dashboard.citas.cancelar', $cita->id) }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="btn-secondary btn-sm text-xs" onclick="return confirm('¿Seguro que deseas cancelar esta cita?')">
+                                            <button type="submit" class="btn-secondary btn-sm text-xs" data-confirm="El paciente recibirá una notificación y el horario volverá a quedar libre en tu agenda." data-confirm-title="¿Cancelar esta cita?" data-confirm-ok="Sí, cancelar cita" data-confirm-cancel="No, mantenerla" data-confirm-variant="danger">
                                                 ✖ Cancelar cita
                                             </button>
                                         </form>
@@ -363,7 +363,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                            onclick="return confirm('¿Seguro que deseas borrar todo tu historial de atenciones pasadas?')"
+                                            data-confirm="Se ocultarán todas tus atenciones pasadas de este panel. Esta acción no se puede deshacer." data-confirm-title="¿Limpiar todo el historial?" data-confirm-ok="Sí, limpiar todo" data-confirm-cancel="No, conservar" data-confirm-variant="danger"
                                             class="text-xs text-red-600 hover:text-red-800 underline font-semibold">
                                         🗑️ Limpiar todo el historial
                                     </button>
@@ -397,7 +397,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-xs text-red-500 hover:text-red-700 underline"
-                                                onclick="return confirm('¿Eliminar este registro de tu historial?')">
+                                                data-confirm="Este registro dejará de aparecer en tu historial." data-confirm-title="¿Eliminar este registro?" data-confirm-ok="Sí, eliminar" data-confirm-cancel="No, conservar" data-confirm-variant="danger">
                                             🗑️ Eliminar
                                         </button>
                                     </form>
@@ -821,7 +821,7 @@
                             @if($prof->is_featured)
                                 <form action="{{ route('profesional.cancelar-pro') }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="btn-secondary btn-sm text-xs" onclick="return confirm('¿Deseas pausar tu insignia Destacado PRO?')">
+                                    <button type="submit" class="btn-secondary btn-sm text-xs" data-confirm="Tu perfil dejará de mostrarse en los primeros lugares hasta que vuelvas a activarla." data-confirm-title="¿Pausar Destacado PRO?" data-confirm-ok="Sí, pausar" data-confirm-cancel="No, mantener" data-confirm-variant="warning">
                                         Pausar Plan PRO
                                     </button>
                                 </form>
@@ -1206,7 +1206,7 @@
                                             <form action="{{ route('dashboard.citas.cancelar-paciente', $cita->id) }}" method="POST">
                                                 @csrf
                                                 <button type="submit"
-                                                        onclick="return confirm('¿Deseas cancelar esta sesión programada?')"
+                                                        data-confirm="El especialista será notificado y ese horario quedará libre para otra persona." data-confirm-title="¿Cancelar esta sesión?" data-confirm-ok="Sí, cancelar sesión" data-confirm-cancel="No, mantenerla" data-confirm-variant="danger"
                                                         class="text-xs text-red-500 hover:text-red-700 underline">
                                                     ✖ Cancelar cita
                                                 </button>
@@ -1236,7 +1236,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                            onclick="return confirm('¿Seguro que deseas eliminar todo tu historial de sesiones? Esta acción no se puede deshacer.')"
+                                            data-confirm="Se ocultarán todas tus sesiones pasadas de tu panel. Esta acción no se puede deshacer." data-confirm-title="¿Eliminar todo tu historial?" data-confirm-ok="Sí, eliminar todo" data-confirm-cancel="No, conservar" data-confirm-variant="danger"
                                             class="text-xs text-red-500 hover:text-red-700 underline font-medium">
                                         🗑️ Limpiar todo el historial
                                     </button>
@@ -1269,7 +1269,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-xs text-red-500 hover:text-red-700 underline"
-                                                        onclick="return confirm('¿Eliminar este registro de tu historial?')">
+                                                        data-confirm="Este registro dejará de aparecer en tu historial." data-confirm-title="¿Eliminar este registro?" data-confirm-ok="Sí, eliminar" data-confirm-cancel="No, conservar" data-confirm-variant="danger">
                                                     🗑️ Eliminar
                                                 </button>
                                             </form>

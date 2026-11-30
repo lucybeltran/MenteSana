@@ -347,7 +347,7 @@
                                             ⭐ Aprobar y Activar PRO
                                         </button>
                                     </form>
-                                    <form action="{{ route('admin.pro.rechazar', $prof->id) }}" method="POST" onsubmit="return confirm('¿Rechazar esta solicitud Destacado PRO?');">
+                                    <form action="{{ route('admin.pro.rechazar', $prof->id) }}" method="POST" data-confirm="El especialista será notificado de que su solicitud Destacado PRO no fue aprobada." data-confirm-title="¿Rechazar solicitud PRO?" data-confirm-ok="Sí, rechazar" data-confirm-cancel="No, volver" data-confirm-variant="danger">
                                         @csrf
                                         <button type="submit" class="btn-ghost btn-sm text-red-600 hover:bg-red-50 w-full justify-center">
                                             ✕ Rechazar
@@ -442,7 +442,7 @@
                                         ✓ Validar y Activar
                                     </button>
                                 </form>
-                                <form action="{{ route('admin.profesionales.rechazar', $prof->id) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas rechazar esta solicitud?');">
+                                <form action="{{ route('admin.profesionales.rechazar', $prof->id) }}" method="POST" data-confirm="El postulante no aparecerá en el buscador público y será notificado del rechazo." data-confirm-title="¿Rechazar al postulante?" data-confirm-ok="Sí, rechazar" data-confirm-cancel="No, volver" data-confirm-variant="danger">
                                     @csrf
                                     <button type="submit" class="btn-ghost btn-sm text-red-600 hover:bg-red-50 w-full justify-center">
                                         ✕ Rechazar

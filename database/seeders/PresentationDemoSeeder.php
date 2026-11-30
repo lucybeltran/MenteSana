@@ -203,5 +203,8 @@ SVG;
                 'attendance'
             );
         }
+
+        // Garantizar que ningún profesional ni paciente tenga dos citas a la misma hora
+        Appointment::resolveOverlaps();
     }
 }

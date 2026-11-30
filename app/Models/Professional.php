@@ -169,14 +169,24 @@ class Professional extends Model
         $occupiedByDate = [];
         foreach ($appointments as $appt) {
             $dKey = $appt->slot_start->format('Y-m-d');
-            $hKey = $appt->slot_start->format('H:i');
-            $occupiedByDate[$dKey][$hKey] = [
+            $info = [
                 'patient_name' => $appt->anonymous_alias
                     ? $appt->anonymous_alias . ' (Anónimo)'
                     : ($appt->patient->name ?? 'Paciente reservado'),
                 'modality'     => $appt->modality,
                 'status'       => $appt->status,
             ];
+            // Bloquear la hora de inicio y cualquier otra hora estándar que se cruce con la cita
+            // (sin importar si es presencial o virtual)
+            $occupiedByDate[$dKey][$appt->slot_start->format('H:i')] = $info;
+            $apptStart = $appt->slot_start->format('H:i');
+            $apptEnd   = ($appt->slot_end ?? $appt->slot_start->copy()->addMinutes(50))->format('H:i');
+            foreach ($standardHours as $h) {
+                $hEnd = \Carbon\Carbon::createFromFormat('H:i', $h)->addMinutes(50)->format('H:i');
+                if ($h < $apptEnd && $hEnd > $apptStart && !isset($occupiedByDate[$dKey][$h])) {
+                    $occupiedByDate[$dKey][$h] = $info;
+                }
+            }
         }
 
         $calendar = [];

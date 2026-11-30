@@ -50,6 +50,7 @@
     {{-- ─── Footer ─────────────────────────────────────────────────────── --}}
     <x-footer />
 
+    <x-confirm-dialog />
     @stack('scripts')
 </body>
 </html>

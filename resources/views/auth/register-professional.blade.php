@@ -23,37 +23,37 @@
                  selectedSpecialties: [],
                  validateStep1() {
                      if (!this.name || !this.email || !this.password || !this.phone) {
-                         alert('Por favor completa todos los campos de contacto.');
+                         msAlert('Por favor completa todos los campos de contacto.');
                          return false;
                      }
                      if (this.password !== this.password_confirmation) {
-                         alert('Las contraseñas no coinciden.');
+                         msAlert('Las contraseñas no coinciden.');
                          return false;
                      }
                      if (this.password.length < 8) {
-                         alert('La contraseña debe tener al menos 8 caracteres.');
+                         msAlert('La contraseña debe tener al menos 8 caracteres.');
                          return false;
                      }
                      return true;
                  },
                  validateStep2() {
                      if (!this.license_number || !this.university) {
-                         alert('Por favor indica tu número de matrícula profesional y universidad de titulación.');
+                         msAlert('Por favor indica tu número de matrícula profesional y universidad de titulación.');
                          return false;
                      }
                      if (!this.price_from || this.price_from < 30) {
-                         alert('Por favor indica un precio por sesión válido (mínimo Bs 30).');
+                         msAlert('Por favor indica un precio por sesión válido (mínimo Bs 30).');
                          return false;
                      }
                      return true;
                  },
                  validateStep3() {
                      if (this.selectedSpecialties.length === 0) {
-                         alert('Por favor selecciona al menos una especialidad.');
+                         msAlert('Por favor selecciona al menos una especialidad.');
                          return false;
                      }
                      if (!this.bio || this.bio.length < 30) {
-                         alert('Por favor escribe una breve presentación sobre ti (mínimo 30 caracteres).');
+                         msAlert('Por favor escribe una breve presentación sobre ti (mínimo 30 caracteres).');
                          return false;
                      }
                      return true;

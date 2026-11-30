@@ -71,14 +71,25 @@ class AppointmentController extends Controller
         $slotStart = \Carbon\Carbon::parse($request->date . ' ' . $request->time, 'America/La_Paz');
         $slotEnd   = (clone $slotStart)->addMinutes(50); // Sesión terapéutica estándar de 50 min
 
-        // Evitar doble reserva en el mismo horario
-        $alreadyOccupied = Appointment::where('professional_id', $professional->id)
-            ->whereIn('status', ['pending', 'confirmed'])
-            ->where('slot_start', $slotStart)
-            ->exists();
+        if ($slotStart->isPast()) {
+            return back()->with('error', 'Ese horario ya pasó. Por favor elige una hora futura.');
+        }
 
-        if ($alreadyOccupied) {
-            return back()->with('error', 'Ese horario acaba de ser ocupado por otro paciente. Por favor selecciona otra hora disponible.');
+        // Evitar doble reserva: el profesional no puede tener dos citas que se crucen,
+        // sea presencial o virtual (bloqueo atómico para evitar dos reservas simultáneas)
+        $result = \Illuminate\Support\Facades\Cache::lock('booking-prof-' . $professional->id, 10)
+            ->block(5, function () use ($professional, $patientId, $slotStart, $slotEnd) {
+                if (Appointment::where('professional_id', $professional->id)->overlapping($slotStart, $slotEnd)->exists()) {
+                    return 'Ese horario ya está ocupado por otra cita (presencial o virtual). Por favor selecciona otra hora disponible.';
+                }
+                if (Appointment::where('patient_id', $patientId)->overlapping($slotStart, $slotEnd)->exists()) {
+                    return 'Ya tienes otra cita agendada a esa misma hora. Elige otro horario para no cruzar tus sesiones.';
+                }
+                return null;
+            });
+
+        if ($result !== null) {
+            return back()->with('error', $result);
         }
 
         // Incluir especialidad y tarifa acordada en el motivo si fue elegida
