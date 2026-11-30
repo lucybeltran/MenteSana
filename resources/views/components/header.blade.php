@@ -16,7 +16,7 @@
 
             {{-- ─── Logo Oficial ────────────────────────────────────────── --}}
             <a href="{{ $activeGuard === 'admin' ? route('admin.dashboard') : ($activeGuard === 'professional' ? route('profesional.panel') : route('home')) }}"
-               class="flex items-center gap-2.5 group" aria-label="MenteSana">
+               class="flex items-center gap-2.5 group flex-shrink-0" aria-label="MenteSana">
                 <x-logo class="h-9 w-9" />
                 <span class="font-serif font-bold text-xl leading-none">
                     <span class="text-ink">Mente</span><span class="text-forest">Sana</span>
@@ -25,7 +25,7 @@
 
             {{-- ─── Nav desktop (solo en portal público / usuario) ──────── --}}
             @if($activeGuard === 'web')
-            <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium whitespace-nowrap">
                 <a href="{{ route('home') }}"
                    class="text-muted hover:text-forest transition-colors {{ request()->routeIs('home') ? 'text-forest font-semibold' : '' }}">
                     Inicio
@@ -46,7 +46,7 @@
             @endif
 
             {{-- ─── CTA + Campana en Tiempo Real + Auth desktop ─────────── --}}
-            <div class="hidden md:flex items-center gap-2.5">
+            <div class="hidden lg:flex items-center gap-2.5 flex-shrink-0">
                 @if($headerUser)
                     {{-- Ícono de Notificaciones en Tiempo Real para CADA ROL --}}
                     <x-notification-bell :guard="$activeGuard" />
@@ -86,7 +86,7 @@
             </div>
 
             {{-- ─── Mobile: Campana + Hamburger ─────────────────────────── --}}
-            <div class="md:hidden flex items-center gap-2">
+            <div class="lg:hidden flex items-center gap-2">
                 @if($headerUser)
                     <x-notification-bell :guard="$activeGuard" />
                 @endif
@@ -110,7 +110,7 @@
     <div id="mobile-menu"
          x-show="open"
          x-transition
-         class="md:hidden border-t border-forest-100 bg-ivory pb-5"
+         class="lg:hidden border-t border-forest-100 bg-ivory pb-5"
          x-cloak>
         <div class="container-ms flex flex-col gap-1 pt-3">
             <a href="{{ route('home') }}" class="px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-forest-50">

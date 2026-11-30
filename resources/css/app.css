@@ -49,7 +49,7 @@
     }
 
     /* Scrollbar sutil */
-    ::-webkit-scrollbar         { width: 6px; }
+    ::-webkit-scrollbar         { width: 6px; height: 4px; }
     ::-webkit-scrollbar-track   { background: transparent; }
     ::-webkit-scrollbar-thumb   { @apply bg-forest-200 rounded-full; }
 }

@@ -24,16 +24,16 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
                     @if($currentUser->professional && $currentUser->professional->avatar_url)
-                        <div class="relative">
+                        <div class="relative flex-shrink-0">
                             <img src="{{ $currentUser->professional->avatar_url }}"
                                  alt="Foto de {{ $currentUser->name }}"
-                                 class="w-16 h-16 rounded-2xl object-cover shadow-sm ring-2 ring-forest-200">
+                                 class="w-16 h-16 min-w-[4rem] rounded-2xl object-cover shadow-sm ring-2 ring-forest-200">
                             <button type="button" @click="tab = 'perfil'"
                                     class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-forest text-white text-xs flex items-center justify-center shadow"
                                     title="Cambiar foto de perfil">📷</button>
                         </div>
                     @else
-                        <div class="w-16 h-16 rounded-2xl bg-forest text-white flex items-center justify-center font-serif text-2xl font-bold shadow-sm relative">
+                        <div class="w-16 h-16 flex-shrink-0 rounded-2xl bg-forest text-white flex items-center justify-center font-serif text-2xl font-bold shadow-sm relative">
                             {{ mb_substr($currentUser->name, 0, 1) }}
                             @if($currentUser->professional)
                                 <button type="button" @click="tab = 'perfil'"

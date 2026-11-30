@@ -46,15 +46,13 @@
                     <div class="flex-1 relative">
                         <label for="hero-especialidad" class="sr-only">¿Qué te gustaría trabajar?</label>
                         <select id="hero-especialidad" name="especialidad"
-                                class="input border-0 bg-transparent text-ink appearance-none pr-8 pl-4 w-full cursor-pointer">
+                                class="input border-0 bg-transparent text-ink pr-9 pl-4 w-full cursor-pointer"
+                                style="-webkit-appearance: none; appearance: none;">
                             <option value="">¿Qué te gustaría trabajar?</option>
                             @foreach($specialties as $spec)
                                 <option value="{{ $spec->slug }}">{{ $spec->name }}</option>
                             @endforeach
                         </select>
-                        <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
                     </div>
 
                     <div class="hidden sm:block w-px bg-forest-100 self-stretch my-1"></div>
@@ -62,15 +60,13 @@
                     <div class="flex-1 relative">
                         <label for="hero-modalidad" class="sr-only">¿Presencial o por videollamada?</label>
                         <select id="hero-modalidad" name="modalidad"
-                                class="input border-0 bg-transparent text-ink appearance-none pr-8 pl-4 w-full cursor-pointer">
+                                class="input border-0 bg-transparent text-ink pr-9 pl-4 w-full cursor-pointer"
+                                style="-webkit-appearance: none; appearance: none;">
                             <option value="">¿Presencial o videollamada?</option>
                             <option value="presential">Presencial</option>
                             <option value="virtual">Por videollamada</option>
                             <option value="both">Cualquiera</option>
                         </select>
-                        <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
                     </div>
 
                     <button type="submit" class="btn-primary px-6 whitespace-nowrap w-full sm:w-auto">

@@ -17,7 +17,7 @@
         <!-- Email Address -->
         <div>
             <label for="email" class="input-label">Correo electrónico</label>
-            <input id="email" x-ref="emailInput" class="input" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="tu@correo.com" />
+            <input id="email" x-ref="emailInput" class="input" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="tu@correo.com" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 

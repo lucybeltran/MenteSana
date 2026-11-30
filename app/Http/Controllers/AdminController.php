@@ -72,7 +72,8 @@ class AdminController extends Controller
             ->latest()
             ->get();
 
-        $allPatients = User::role('patient')
+        // Los roles de pacientes pertenecen al guard 'web' (se indica explícitamente para no depender del guard activo)
+        $allPatients = User::role('patient', 'web')
             ->withCount('appointments')
             ->latest()
             ->get();

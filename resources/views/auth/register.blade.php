@@ -37,7 +37,7 @@
                 <!-- Name / Alias -->
                 <div>
                     <label for="name" class="input-label">Nombre o Alias preferido</label>
-                    <input id="name" class="input" type="text" name="name" :value="old('name')" required autofocus placeholder="Ej. Ana o Seudónimo" />
+                    <input id="name" class="input" type="text" name="name" value="{{ old('name') }}" required autofocus placeholder="Ej. Ana o Seudónimo" />
                     <span class="text-[11px] text-muted mt-1 block">Puedes usar tu nombre real o un alias para mayor privacidad.</span>
                     <x-input-error :messages="$errors->get('name')" class="mt-1" />
                 </div>
@@ -45,7 +45,7 @@
                 <!-- Email -->
                 <div class="mt-4">
                     <label for="email" class="input-label">Correo electrónico</label>
-                    <input id="email" class="input" type="email" name="email" :value="old('email')" required placeholder="tu@correo.com" />
+                    <input id="email" class="input" type="email" name="email" value="{{ old('email') }}" required placeholder="tu@correo.com" />
                     <x-input-error :messages="$errors->get('email')" class="mt-1" />
                 </div>
 
