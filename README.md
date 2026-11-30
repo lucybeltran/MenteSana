@@ -15,6 +15,15 @@ El sistema resuelve la desinformación, la falta de transparencia en honorarios 
 
 ---
 
+## 🎬 Video Oficial de Storytelling
+
+Historia oficial de marca **«El ruido de las 3 a. m.»**, incluida directamente en este repositorio para revisión docente:
+
+* **[▶️ Ver Video de Storytelling en GitHub (`Storytelling Video.mp4`)](Storytelling%20Video.mp4)**
+* **[⬇️ Reproducir / Descargar directamente el archivo MP4](https://github.com/lucybeltran/MenteSana/raw/main/Storytelling%20Video.mp4)**
+
+---
+
 ## Características Principales Implementadas
 
 1. **Verificación Documental de Especialistas:** Ningún profesional aparece en el buscador público sin la auditoría previa de su **Título Universitario, Matrícula Profesional y Cédula de Identidad** desde el panel del Administrador.
