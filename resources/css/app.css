@@ -1,0 +1,177 @@
+/* ─── Google Fonts ─────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Variables globales ────────────────────────────────────────────────── */
+@layer base {
+    :root {
+        --color-forest:  #4B6F44;
+        --color-leaf:    #8FBF6F;
+        --color-night:   #15241A;
+        --color-ivory:   #F6FAF3;
+        --color-ink:     #1E2A1B;
+        --color-muted:   #6E7E68;
+        --color-cream:   #F3EBDD;
+        --color-gold:    #D9C27A;
+
+        --radius-card:   1rem;
+        --shadow-soft:   0 2px 16px 0 rgba(30,42,27,0.07);
+        --transition:    250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+        @apply scroll-smooth;
+    }
+
+    body {
+        @apply bg-ivory text-ink font-sans antialiased;
+        font-feature-settings: 'liga' 1, 'calt' 1;
+    }
+
+    h1, h2, h3, .font-display {
+        @apply font-serif;
+    }
+
+    /* Foco accesible visible */
+    *:focus-visible {
+        @apply outline-2 outline-offset-2 outline-forest rounded;
+    }
+
+    /* Respeto por prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar         { width: 6px; }
+    ::-webkit-scrollbar-track   { background: transparent; }
+    ::-webkit-scrollbar-thumb   { @apply bg-forest-200 rounded-full; }
+}
+
+/* ─── Componentes reutilizables ─────────────────────────────────────────── */
+@layer components {
+
+    /* Botones */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 font-sans font-semibold
+               rounded-xl px-5 py-2.5 text-sm transition-all duration-250
+               focus-visible:outline-2 focus-visible:outline-offset-2
+               disabled:opacity-50 disabled:cursor-not-allowed
+               min-h-[44px] select-none;
+    }
+    .btn-primary {
+        @apply btn bg-forest text-white hover:bg-forest-600 active:bg-forest-700
+               focus-visible:outline-forest shadow-soft hover:shadow-card;
+    }
+    .btn-secondary {
+        @apply btn bg-ivory border border-forest text-forest
+               hover:bg-forest-50 active:bg-forest-100
+               focus-visible:outline-forest;
+    }
+    .btn-ghost {
+        @apply btn bg-transparent text-forest hover:bg-forest-50 active:bg-forest-100
+               focus-visible:outline-forest;
+    }
+    .btn-leaf {
+        @apply btn bg-leaf text-night hover:bg-leaf-500 active:bg-leaf-600
+               focus-visible:outline-leaf shadow-soft;
+    }
+    .btn-lg  { @apply px-7 py-3.5 text-base rounded-2xl; }
+    .btn-sm  { @apply px-3.5 py-2 text-xs rounded-lg min-h-[36px]; }
+
+    /* Tarjetas */
+    .card {
+        @apply bg-white rounded-2xl shadow-soft border border-forest-50
+               transition-shadow duration-250 hover:shadow-card;
+    }
+    .card-cream {
+        @apply bg-cream rounded-2xl border border-gold/20;
+    }
+
+    /* Badge Verificado */
+    .badge-verified {
+        @apply inline-flex items-center gap-1 text-xs font-semibold
+               bg-leaf-50 text-forest-700 border border-leaf-200
+               rounded-full px-2.5 py-0.5;
+    }
+
+    /* Chips de filtro */
+    .chip {
+        @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium
+               rounded-full border transition-all duration-200 cursor-pointer
+               border-forest-200 text-forest-700 bg-white
+               hover:border-forest hover:bg-forest-50
+               focus-visible:outline-2 focus-visible:outline-forest
+               min-h-[36px];
+    }
+    .chip-active {
+        @apply bg-forest text-white border-forest hover:bg-forest-600;
+    }
+
+    /* Inputs */
+    .input {
+        @apply block w-full rounded-xl border border-forest-200 bg-white
+               px-4 py-2.5 text-ink placeholder-muted
+               focus:border-forest focus:ring-2 focus:ring-forest/20
+               transition-all duration-200 text-sm min-h-[44px];
+    }
+    .input-label {
+        @apply block text-sm font-medium text-ink mb-1.5;
+    }
+
+    /* Skeleton */
+    .skeleton {
+        @apply bg-gradient-to-r from-forest-50 via-ivory to-forest-50
+               bg-[length:200%_100%] animate-pulse rounded-xl;
+    }
+
+    /* Sección hero */
+    .section-hero {
+        @apply bg-night text-white overflow-hidden relative;
+    }
+
+    /* Sección estándar */
+    .section {
+        @apply py-16 md:py-24;
+    }
+    .container-ms {
+        @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Rating stars */
+    .stars {
+        @apply inline-flex items-center gap-0.5 text-gold;
+    }
+
+    /* Brote SVG animado */
+    .sprout-icon {
+        @apply origin-bottom;
+    }
+    .sprout-icon:hover {
+        animation: sprout 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+}
+
+/* ─── Utilidades extra ──────────────────────────────────────────────────── */
+@layer utilities {
+    .text-balance    { text-wrap: balance; }
+    .text-gradient   {
+        background: linear-gradient(135deg, #4B6F44 0%, #8FBF6F 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .glass-dark {
+        backdrop-filter: blur(16px);
+        background: rgba(21, 36, 26, 0.75);
+    }
+    .divider-leaf {
+        @apply border-t border-forest-100;
+    }
+}

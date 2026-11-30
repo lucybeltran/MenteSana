@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F3A3D"/>
+      <stop offset="100%" stop-color="#36626A"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="32" fill="url(#g5)"/>
+  <circle cx="165" cy="35" r="45" fill="#D9C27A" opacity="0.14"/>
+  
+  <!-- Traje / Guardapolvo clínico -->
+  <path d="M30 200 C34 152 62 138 100 138 C138 138 166 152 170 200 Z" fill="#F6FAF3"/>
+  <path d="M82 138 L100 176 L118 138 Z" fill="#D9C27A"/>
+  <!-- Cuello -->
+  <rect x="86" y="116" width="28" height="28" rx="10" fill="#E5B493"/>
+  <!-- Rostro -->
+  <ellipse cx="100" cy="88" rx="38" ry="44" fill="#E5B493"/>
+  <path d='M58 76 C56 44 75 32 100 32 C125 32 144 44 142 76 C132 58 116 54 100 54 C84 54 68 58 58 76 Z' fill='#1E1B18'/>
+  <!-- Ojos y sonrisa cálida -->
+  <circle cx="86" cy="88" r="3.5" fill="#15241A"/>
+  <circle cx="114" cy="88" r="3.5" fill="#15241A"/>
+  <path d="M88 106 Q100 115 112 106" stroke="#8C4A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
